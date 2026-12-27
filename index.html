@@ -2,72 +2,363 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Useless Lab</title>
-<meta name="description" content="Tank Arena · 让你的 AI 挑战 GPT v7。Can your AI beat No.1?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useless Lab · 无用实验室</title>
+<meta name="description" content="Useless by design, fun by nature. A playground for curiosity and beautifully useless things.">
+<meta name="theme-color" content="#fafaf5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23c1fa73' stroke='%23191b19' stroke-width='3' stroke-linejoin='round' d='M10 4h16m-13 0v11L4 29q-2 4 4 4h20q6 0 4-4l-9-14V4Z'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f7f4;color:#1b211e;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-main{margin:auto;width:min(1120px,91%)}
-header,nav,.actions{display:flex;align-items:center;gap:24px}
-header{justify-content:space-between;padding:26px 0;border-bottom:1px solid #cfd4ce}
-header strong{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-1px}
-a,button{color:inherit;font-weight:650;text-underline-offset:4px}
-button{border:1px solid #bdc5bd;background:transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;padding:3px 10px}
-nav{font-size:14px}
-nav a,.play{text-decoration:none}
-a:hover{text-decoration:underline}
-button:hover{background:white}
-article{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%;margin:clamp(56px,16vh,170px) 0}
-h1{margin:12px 0 20px;font-size:clamp(40px,5.3vw,72px);line-height:1.05;letter-spacing:-.065em}
-small{font:700 14px/1.5 ui-monospace,Consolas,monospace;color:#466043}
-p{font-size:18px;max-width:410px;color:#515c53;margin:0 0 32px}
-.play{display:inline-flex;align-items:center;gap:14px;background:#c6f879;border:1.5px solid;border-radius:10px;box-shadow:0 3px 0 #1b211e;padding:12px 22px;transition:transform .15s}
-.play:hover{transform:translateY(-2px);text-decoration:none}
-.cover{display:block;background:white;border:5px solid #292f2c;border-radius:5px;box-shadow:8px 8px 0 #dbe0d7}
-.cover svg{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid #205dd2;outline-offset:5px}
-html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
-@media(max-width:800px){
-main{max-width:536px}header{padding:16px 0}nav{gap:14px}header strong{font-size:19px;gap:8px}
-article{grid-template-columns:100%;gap:36px;margin:34px 0 56px}.cover{grid-row:1}h1{font-size:clamp(42px,10vw,58px);margin:8px 0 14px}p{margin-bottom:24px;font-size:16px}
+* { box-sizing:border-box }
+:root {
+  --ink:#191b18; --paper:#fafaf5; --lime:#c1fa73; --purple:#bca7ff;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color-scheme:light; color:var(--ink); background:var(--paper);
+  font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
 }
+body,h1,h2,h3,p,ul { margin:0 }
+body { padding:0 clamp(20px,6vw,100px); -webkit-font-smoothing:antialiased }
+body > * { max-width:1136px; margin-inline:auto }
+a,button { color:inherit; font:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+button { padding:0; margin:0; background:transparent; border:0; cursor:pointer }
+a:focus-visible,button:focus-visible { outline:3px solid #5040c7; outline-offset:5px; border-radius:8px }
+svg { display:block; flex:none; overflow:visible }
+[hidden],html[lang=en] .zh,html[lang=zh-CN] .en { display:none!important }
+header,nav,.brand,.tool,.section-title,.links,.info,.play,.kind,footer { display:flex; align-items:center }
+header { height:86px; justify-content:space-between; border-bottom:1.5px solid var(--ink) }
+.brand { gap:12px; font-size:21px; font-weight:800; letter-spacing:-.04em }
+.brand .zh { letter-spacing:.03em }
+nav { gap:22px; font-size:15px; font-weight:650 }
+.tool { padding-block:8px; gap:8px }
+.tool:hover,.info:hover { text-decoration:underline; text-underline-offset:4px }
+.divider { height:17px; border-left:1px solid #b9bbb1 }
+.intro { display:grid; grid-template-columns:minmax(0,1.46fr) minmax(0,1fr); align-items:center; gap:2%; padding-block:clamp(20px,3.6vh,54px) clamp(28px,4vh,64px) }
+h1 { font-size:clamp(56px,7.98vw,104px); letter-spacing:-.037em; line-height:1.04; font-weight:800; white-space:nowrap; margin-left:-.047em; }
+.motto { line-height:1.34; letter-spacing:-.039em; font-size:clamp(22px,2.08vw,28px); font-weight:700; margin:24px 0 9px }
+.mark { position:relative; isolation:isolate; white-space:nowrap }
+.mark svg { position:absolute; inset:auto -2% -.025em; width:104%; height:.43em; z-index:-1 }
+.about { color:#545751; font-size:clamp(16px,1.48vw,19px); line-height:1.55; letter-spacing:-.012em; text-wrap:balance }
+.flask { width:100%; position:relative; user-select:none; touch-action:manipulation; isolation:isolate; --juice:var(--lime); --shade:#a0dd50 }
+.flask::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(#26232138 1.15px,transparent 1.35px) center/19px 19px; mask-image:radial-gradient(ellipse 70% 69%,black 34%,transparent 80%) }
+.flask>svg { width:100%; height:auto }
+.float { animation:drift 4.6s ease-in-out infinite }
+.bubble { animation:drift 3.2s ease-in-out infinite reverse }
+.blink { transform-origin:220px 214px; animation:blink 5.2s infinite }
+.flask .bottle { transform-origin:220px 180px; transition:transform .3s cubic-bezier(.18,.8,.3,1.6) }
+.flask:hover .bottle { transform:rotate(-4deg) }
+.flask .burst { transform-origin:258px 50px; opacity:0 }
+.flask.pop .bottle { animation:wiggle .58s ease }
+.flask.pop .burst { animation:burst .64s ease-out }
+@keyframes drift { 50% { transform:translateY(-7px) } }
+@keyframes blink { 0%,90%,95%,100% { transform:scaleY(1) } 92% { transform:scaleY(.07) } }
+@keyframes wiggle { 25% { transform:rotate(-11deg) } 50% { transform:rotate(7deg) translateY(-9px) } 76% { transform:rotate(-4deg) } }
+@keyframes burst { 0% { transform:scale(.2);opacity:0 } 18% { opacity:1 } 100% { transform:scale(1.65);opacity:0 } }
+.section-title { gap:12px; margin-bottom:21px }
+h2 { font-size:25px; line-height:1.3; font-weight:750; letter-spacing:-.035em }
+h2 .zh { letter-spacing:.025em }
+.count { font:600 14px var(--mono); color:#545851; letter-spacing:.01em }
+.section-title::after { content:""; border-top:1px solid #c4c6bc; flex:auto; margin-left:9px }
+ul { list-style:none; display:grid; gap:22px; padding:0 }
+.project { display:grid; grid-template-columns:clamp(188px,20vw,249px) minmax(0,1fr) auto; gap:clamp(19px,2.55vw,38px); align-items:center; border:2px solid var(--ink); border-radius:21px; background:#fff; padding:20px 32px 20px 20px; box-shadow:0 4px 0 var(--ink) }
+.cover { aspect-ratio:1.82; position:relative; overflow:hidden; border:2px solid var(--ink); border-radius:12px; display:grid; place-items:center; background:#f9f9f6 }
+.cover img,.cover svg { display:block; width:100%; height:100%; position:absolute; object-fit:cover }
+.cover svg { transition:transform .28s ease }
+.cover:hover svg { transform:scale(1.045) }
+.kind { font:600 13px var(--mono); gap:10px; letter-spacing:.045em }
+.tag { font:600 12px/1.65 Arial,"Microsoft YaHei",sans-serif; padding:1px 9px; background:#ede8ff; color:#443760; border-radius:6px; letter-spacing:.01em }
+h3 { font-size:clamp(28px,2.62vw,36px); font-weight:750; margin:9px 0 6px; letter-spacing:-.045em; overflow-wrap:anywhere }
+h3 a:hover { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px }
+.desc { font-size:16px; line-height:1.58; color:#535850; text-wrap:pretty }
+.links { gap:24px; font-size:15px; font-weight:650 }
+.info { gap:6px; font-size:14px; padding:10px 0; white-space:nowrap }
+.play { justify-content:center; gap:13px; border-radius:30px; min-height:48px; padding:10px 22px; background:var(--lime); border:1.8px solid var(--ink); box-shadow:0 2px 0 var(--ink); white-space:nowrap; transition:transform .16s,box-shadow .16s }
+.play:hover { transform:translateY(-2px); box-shadow:0 4px 0 var(--ink) }
+.play:active { transform:translateY(2px); box-shadow:none }
+footer { justify-content:center; text-align:center; gap:10px; padding:50px 0 36px; color:#5e615a; font-size:14px; line-height:1.5; font-style:italic }
+@media(max-width:1020px) {
+  .project { padding-right:23px }
+  .links { flex-direction:column-reverse; gap:8px }
+  .info { padding:5px 0 }
+  .intro { padding-block:36px 43px }
+  .motto { margin-top:18px }
+  .desc { font-size:15px }
+}
+@media(max-width:760px) {
+  header { height:70px }
+  .brand { font-size:18px; gap:8px }
+  .brand svg { width:30px }
+  nav { font-size:14px; gap:15px }
+  .tool { gap:5px }
+  .intro { grid-template-columns:1fr; gap:14px; text-align:center; padding-block:38px 21px }
+  h1 { font-size:clamp(41px,13.35vw,83px) }
+  .motto { font-size:clamp(18px,5.3vw,24px); margin:16px 0 6px }
+  .about { font-size:16px; max-width:34em; margin:auto }
+  .flask { width:min(70vw,290px); justify-self:center }
+  .section-title { gap:9px; margin-bottom:17px }
+  h2 { font-size:21px }
+  .project { grid-template-columns:minmax(118px,37%) minmax(0,1fr); gap:14px 18px; padding:16px; border-radius:18px }
+  .links { grid-column:1/-1; flex-direction:row; justify-content:flex-end; gap:20px; border-top:1px solid #dbded6; padding-top:14px }
+  .cover { aspect-ratio:1.4 }
+  .cover svg { width:130% }
+  .play { min-height:40px; padding:8px 18px; gap:9px; font-size:14px }
+  h3 { font-size:25px; margin:5px 0 }
+  .desc { font-size:14px; line-height:1.45 }
+  footer { padding:36px 0; font-size:13px }
+}
+@media(max-width:490px) {
+  header .divider,.github span { display:none }
+  nav { gap:18px }
+  .brand { font-size:17px }
+  .about { max-width:22em; font-size:15px; line-height:1.38 }
+  .project { grid-template-columns:35% 1fr; gap:13px; padding:14px }
+  .kind { gap:7px; font-size:12px }
+  .tag { font-size:11px; padding:0 6px }
+  h3 { font-size:23px }
+  .cover { aspect-ratio:1.38 }
+  .cover svg { width:131% }
+  .links { justify-content:space-between }
+  footer { gap:6px; font-size:12px }
+}
+@media(max-width:360px) {
+  .motto { font-size:17px }
+  .project { grid-template-columns:1fr }
+  .cover { aspect-ratio:2.1 }
+  .cover svg { width:100%; height:auto }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important } }
 </style>
 </head>
 <body>
-<main>
 <header>
-  <strong><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M9 2h10m-8 0v9L2 24q-1 4 4 4h16q5 0 4-4l-9-13V2" fill="white" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/><path d="M10 16h8l6 9H4Z" fill="#b3ee59"/><circle cx="15" cy="21" r="1.8"/></svg>Useless Lab</strong>
-  <nav><button type="button" onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh-CN':'en'"><span lang="zh-CN">EN</span><span lang="en">中文</span></button><a href="https://github.com/Yui-1337/Useless-Lab">GitHub ↗</a></nav>
-</header>
-<article>
-  <section>
-    <small>01 / <span lang="zh-CN">AI 竞技场</span><span lang="en">AI ARENA</span></small>
-    <h1>Tank Arena</h1>
-    <p lang="zh-CN">你的 AI 能打赢 GPT v7 吗？让模型为绿车写一份驾驶策略，进迷宫挑战红色的 No.1。</p>
-    <p lang="en">Can your AI beat GPT v7? Give your model the green tank and challenge No.1 in a ricochet duel.</p>
-    <div class="actions">
-      <a class="play" href="Tank%20Arena/"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 0l12 7-12 7Z" fill="currentColor"/></svg><span lang="zh-CN">立即挑战</span><span lang="en">Play now</span></a>
-      <a href="https://github.com/Yui-1337/Useless-Lab/tree/main/Tank%20Arena#readme"><span lang="zh-CN">参赛说明</span><span lang="en">How to play</span> ↗</a>
-    </div>
-  </section>
-  <a class="cover" href="Tank%20Arena/" aria-label="Play Tank Arena">
-    <svg viewBox="0 0 560 352" aria-hidden="true">
-      <defs><g id="tank" fill="currentColor" stroke="#19211f" stroke-width="2.6" stroke-linejoin="round">
-        <rect x="-18" y="-14" width="36" height="28" rx="3"/>
-        <rect x="-20" y="-18" width="40" height="8" rx="2"/><rect x="-20" y="10" width="40" height="8" rx="2"/>
-        <path d="M5-4h26v8H5Z"/><circle r="10"/><circle r="4" stroke="none" fill="white" opacity=".4"/>
-      </g></defs>
-      <path d="M70 0v70M210 0v70h70M140 70v19M70 140h38M0 280h70v-70M140 352V210h48M210 280h140M280 280v72M350 0v140h70M490 70h-70M490 140h70M350 210v70h70M350 210h70M490 280v72" stroke="#292f2c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <path d="M126 123L271.73 277L398.71 143L461 209" stroke="#aab1ac" stroke-width="2.5" stroke-dasharray="6 7" fill="none"/>
-      <use href="#tank" color="#ef5350" transform="translate(104 100) rotate(46.54)"/>
-      <use href="#tank" color="#2ec57c" transform="translate(484 233) rotate(226.54)"/>
-      <g fill="#181d1a"><circle cx="190" cy="190.75" r="5.5"/><circle cx="321" cy="225" r="5.5"/><circle cx="428" cy="174" r="5.5"/></g>
+  <div class="brand">
+    <svg width="35" height="38" viewBox="0 0 35 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-9 17 20)">
+        <path d="M12 5v11L3 30q-2 5 4 5h21q6 0 4-5l-9-14V5" fill="white"/>
+        <path d="M11 20q5-2 9 0t5 0l6.3 10.2q2 4.5-4 4.5H7q-4.8 0-3-4.6Z" fill="#c1fa73" stroke="none"/>
+        <path d="M12 5v11L3 30q-2 5 4 5h21q6 0 4-5l-9-14V5M10 20q4-2 9 0t6 0"/>
+        <rect x="9" y="2" width="17" height="5" rx="2" fill="white"/>
+        <path d="M14 28h.1m7-3h.1" stroke-width="3.3"/>
+      </g>
     </svg>
-  </a>
-</article>
+    <span class="zh">无用实验室</span><span class="en" lang="en">Useless Lab</span>
+  </div>
+  <nav>
+    <button class="tool" id="language" type="button" hidden>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="4" ry="8.6"/><path d="M1 10h18"/>
+      </svg>
+      <span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span>
+    </button>
+    <span class="divider" aria-hidden="true"></span>
+    <a class="tool github" href="https://github.com/Yui-1337/Useless-Lab" aria-label="GitHub">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.6.1.79-.25.79-.56v-2.13c-3.24.71-3.93-1.4-3.93-1.4-.53-1.34-1.3-1.69-1.3-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.19 1.79 1.19 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.46-2.33 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.2 1.2a11.5 11.5 0 0 1 5.84 0c2.21-1.52 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.81 1.21 1.86 1.21 3.14 0 4.49-2.74 5.48-5.34 5.77.42.36.79 1.07.79 2.17v3.16c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+      </svg>
+      <span>GitHub ↗</span>
+    </a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div lang="en">
+      <h1>Useless Lab</h1>
+      <p class="motto">Useless by design, <span class="mark">fun by nature.<svg viewBox="0 0 200 13" preserveAspectRatio="none" aria-hidden="true"><path fill="#c1fa73" d="M0 5Q75-1 197 1l-2 4 5 4Q86 9 2 13l2-5Z"/></svg></span></p>
+      <p class="about">A playground for curiosity and beautifully useless things.</p>
+    </div>
+    <button class="flask" type="button" aria-label="摇一摇烧瓶" title="摇一摇烧瓶">
+      <svg viewBox="0 0 440 330" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <path id="glass" d="M189 61v57q0 8-7 17l-73 102c-17 23-5 48 24 48h175c28 0 41-25 24-48l-73-102q-7-9-7-17V61Z"/>
+          <clipPath id="inside"><use href="#glass"/></clipPath>
+        </defs>
+        <ellipse cx="216" cy="309" rx="113" ry="7" fill="#1b1e18" stroke="none"/>
+        <g class="float">
+          <path d="M39 203q19-30 39-22c21 8-6 37-17 18-10-19 17-40 42-34" stroke-dasharray="5 9" stroke-width="3"/>
+          <g transform="translate(95 98) rotate(-17)">
+            <path d="M0-41Q5-4 36 0 5 5 0 40-5 5-36 0-5-4 0-41Z" fill="var(--purple)"/>
+          </g>
+          <path d="M139 54v24m-12-12h24M61 251l-15 8m26 6-5 13" stroke-width="4.8"/>
+        </g>
+        <path d="M353 217q21-8 26-32t-7-34" stroke-width="3" stroke-dasharray="4 9"/>
+        <path d="M354 73l-10 23m35 3-21 11m26 15-20-1" stroke-width="5"/>
+        <g transform="translate(372 249) rotate(13)">
+          <path d="M0-31Q4-3 28 0 4 4 0 31-4 4-28 0-4-3 0-31Z" fill="#ffad68"/>
+        </g>
+        <g class="bubble">
+          <circle cx="222" cy="20" r="11" fill="var(--juice)" stroke-width="3.7"/>
+          <circle cx="287" cy="27" r="7" fill="#fff" stroke-width="3.4"/>
+          <circle cx="173" cy="103" r="7.5" fill="#fff" stroke-width="3.4"/>
+          <circle cx="324" cy="162" r="13" fill="var(--purple)" stroke-width="3.8"/>
+          <path d="M318 161q0-4 4-5" stroke="#fff" stroke-width="3"/>
+        </g>
+        <g class="bottle">
+          <g transform="rotate(11 220 179)">
+            <use href="#glass" fill="#fff" stroke-width="5"/>
+            <g clip-path="url(#inside)" stroke="none">
+              <path d="M239 60v59q0 13 9 24l50 68 26-6-62-85V60Z" fill="#e3ecee"/>
+              <path d="M182 70h79v11h-79z" fill="#dde7e9"/>
+              <path d="M114 198q37-40 97-19t100-13l51 144H72Z" fill="var(--juice)"/>
+              <path d="M102 248c22 42 108 18 158 21q75 7 35-65l34-3 31 79-20 20H90Z" fill="var(--shade)"/>
+              <path d="M114 198q37-40 97-19t100-13" stroke="currentColor" stroke-width="4.2"/>
+              <path d="M149 211l-15 21m-6 13-1 3" stroke="#fff" stroke-width="9"/>
+              <ellipse cx="176" cy="231" rx="10" ry="5.5" fill="#ff9e83"/>
+              <ellipse cx="265" cy="231" rx="10" ry="5.5" fill="#ff9e83"/>
+              <g class="blink" fill="currentColor">
+                <ellipse cx="187" cy="214" rx="7.8" ry="13"/>
+                <ellipse cx="253" cy="214" rx="7.8" ry="13"/>
+              </g>
+              <path d="M206 231c4 17 24 17 28 0" stroke="currentColor" stroke-width="5"/>
+              <circle cx="156" cy="255" r="5" fill="white"/>
+              <circle cx="289" cy="241" r="7" stroke="currentColor" stroke-width="3.1"/>
+              <circle cx="276" cy="258" r="3.5" fill="currentColor"/>
+            </g>
+            <use href="#glass" stroke-width="5"/>
+            <circle cx="213" cy="120" r="8" fill="var(--juice)" stroke-width="3.4"/>
+            <circle cx="237" cy="153" r="10" fill="var(--juice)" stroke-width="3.6"/>
+            <circle cx="230" cy="97" r="3.5" fill="currentColor" stroke="none"/>
+            <rect x="178" y="48" width="85" height="23" rx="11.5" fill="#fff" stroke-width="5"/>
+            <path d="M241 60h9" stroke-width="6" stroke="#c5d7dc"/>
+          </g>
+        </g>
+        <g class="burst">
+          <path d="m192 39-17-9m124 14 22-11M256 23V4"/>
+          <circle cx="304" cy="10" r="6" fill="var(--juice)"/>
+          <circle cx="193" cy="4" r="7" fill="#ffad68"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <section aria-labelledby="experiments">
+    <div class="section-title">
+      <svg width="32" height="34" viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 13h24l-2.2 20q-.2 2-2.5 2H10.7q-2.3 0-2.5-2Z" fill="var(--purple)"/>
+        <path d="M12 20l.8 9M18 20v9m6-9-.8 9" stroke-width="2.4"/>
+        <g transform="rotate(-12 6 11)">
+          <path d="M13 7V4q0-1 1.5-1h7q1.5 0 1.5 1v3"/>
+          <rect x="3" y="6.5" width="30" height="5.3" rx="2" fill="var(--lime)"/>
+        </g>
+      </svg>
+      <h2 id="experiments"><span class="zh">垃圾桶</span><span class="en">Trash Bin</span></h2>
+      <span class="count"></span>
+    </div>
+    <ul id="projects"></ul>
+    <p id="fallback"><a href="https://github.com/Yui-1337/Useless-Lab#readme">GitHub · 垃圾桶 / Trash Bin ↗</a></p>
+  </section>
 </main>
-<script>if(!navigator.language.toLowerCase().startsWith('zh'))document.documentElement.lang='en';</script>
+<footer lang="en">
+  <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--ink)" stroke-width="3" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg>
+  No one asked for these. I built them anyway.
+</footer>
+<template id="card">
+  <li class="project">
+    <a class="cover" tabindex="-1" aria-hidden="true"></a>
+    <div>
+      <div class="kind"><span class="number"></span><span class="tag"></span></div>
+      <h3><a></a></h3>
+      <p class="desc"></p>
+    </div>
+    <div class="links">
+      <a class="info">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4c-2-1-4-1.5-7-1v12q4-1 7 1 3-2 7-1V3q-4-1-7 1v12" stroke-linejoin="round"/></svg>
+        <span></span>
+      </a>
+      <a class="play"><span></span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg>
+      </a>
+    </div>
+  </li>
+</template>
+<template id="tank-art">
+  <svg viewBox="0 0 240 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="white" d="M0 0h240v132H0Z"/>
+    <path d="M0 76h56v56M30 0v42M91 0v32h32M156 0v51h40M211 22h29M216 80h24M100 132v-29h58V80M70 76h20" fill="none" stroke="#282d2a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="m69 47 60 54 46-48 8 26" stroke="#959d94" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+    <g fill="#111"><circle cx="102" cy="77" r="3"/><circle cx="140" cy="90" r="3"/><circle cx="168" cy="60" r="3"/></g>
+    <g stroke="#171b19" stroke-width="1.9" stroke-linejoin="round">
+      <g transform="translate(61 39) rotate(43)" fill="#ff5856">
+        <rect x="-12" y="-10" width="24" height="20" rx="2"/><path d="M-13-12h26v6h-26zM-13 6h26v6h-26zM4-2.7h16v5.4H4Z"/><circle r="7"/>
+      </g>
+      <g transform="translate(185 91) rotate(245)" fill="#48d788">
+        <rect x="-12" y="-10" width="24" height="20" rx="2"/><path d="M-13-12h26v6h-26zM-13 6h26v6h-26zM4-2.7h16v5.4H4Z"/><circle r="7"/>
+      </g>
+    </g>
+  </svg>
+</template>
+<template id="default-art">
+  <svg viewBox="0 0 240 132" aria-hidden="true">
+    <rect width="240" height="132" fill="#ebe9ff"/>
+    <g fill="#c1fa73" stroke="currentColor" stroke-width="3">
+      <path d="M119 14q4 46 48 52-44 4-48 52-3-45-48-52 44-4 48-52Z"/>
+      <circle cx="165" cy="26" r="9" fill="#fff"/><circle cx="76" cy="99" r="6" fill="#ffad68"/>
+    </g>
+  </svg>
+</template>
+<script src="./projects.js"></script>
+<script>
+'use strict';
+const one = selector => document.querySelector(selector);
+const language = one('#language'), flask = one('.flask');
+let en = !navigator.language.toLowerCase().startsWith('zh');
+try {
+  const saved = localStorage.getItem('useless-lab.language');
+  if (saved === 'zh' || saved === 'en') en = saved === 'en';
+} catch {}
+const format = n => String(n).padStart(2,'0');
+function render(){
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  language.hidden = false;
+  language.setAttribute('aria-label',en ? '切换到中文' : 'Switch to English');
+  flask.title = en ? 'Shake the flask' : '摇一摇烧瓶';
+  flask.setAttribute('aria-label',flask.title);
+  if (typeof projects === 'undefined' || !projects.length) return;
+  const cards = document.createDocumentFragment();
+  projects.forEach((item, i) => {
+    const path = encodeURIComponent(item.folder) + '/';
+    const card = one('#card').content.firstElementChild.cloneNode(true);
+    const get = selector => card.querySelector(selector);
+    const title = get('h3 a'), cover = get('.cover'), info = get('.info'), play = get('.play');
+    title.textContent = item.title;
+    cover.href = title.href = play.href = './' + path + (location.protocol === 'file:' ? 'index.html' : '');
+    get('.number').textContent = 'No.' + format(i+1);
+    get('.tag').hidden = !item.category;
+    get('.tag').textContent = item.category?.[+en] || '';
+    get('.desc').textContent = (en ? item.en : item.zh) || item.zh || item.en || '';
+    info.href = 'https://github.com/Yui-1337/Useless-Lab/tree/main/' + encodeURIComponent(item.folder) + '#readme';
+    get('.info span').textContent = en ? 'Guide' : '项目说明';
+    info.setAttribute('aria-label',item.title + (en ? ' guide' : ' 项目说明'));
+    const action = item.action?.[+en] || (en ? 'Try it' : '体验');
+    get('.play span').textContent = action;
+    play.setAttribute('aria-label',action + ' · ' + item.title);
+    const art = item.cover === 'tank' ? '#tank-art' : '#default-art';
+    const draw = () => cover.replaceChildren(one(art).content.cloneNode(true));
+    if (item.cover && item.cover !== 'tank') {
+      const img = new Image();
+      img.alt = '';
+      img.onerror = draw;
+      img.src = item.cover;
+      cover.append(img);
+    } else draw();
+    cards.append(card);
+  });
+  one('#projects').replaceChildren(cards);
+  one('.count').textContent = '(' + format(projects.length) + ')';
+  one('#fallback').hidden = true;
+}
+language.onclick = () => {
+  en = !en;
+  render();
+  try { localStorage.setItem('useless-lab.language',en ? 'en' : 'zh'); } catch {}
+};
+const colors = [['#c1fa73','#a0dd50'],['#beaaff','#a18aec'],['#ffb78f','#fa986a'],['#92e1ff','#5bc6ee']];
+let color = 0;
+flask.onclick = () => {
+  color = (color+1) % colors.length;
+  flask.style.setProperty('--juice',colors[color][0]);
+  flask.style.setProperty('--shade',colors[color][1]);
+  flask.classList.remove('pop');
+  void flask.offsetWidth;
+  flask.classList.add('pop');
+};
+render();
+</script>
 </body>
 </html>

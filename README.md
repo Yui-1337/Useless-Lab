@@ -1,21 +1,11 @@
 <h1 align="center">Useless Lab · 无用实验室</h1>
 
-<p align="center">
-  <strong>Useless by design, fun by nature.</strong><br>
-  A playground for curiosity and beautifully useless things.
-</p>
+- **Useless by design, fun by nature.**
+- **A playground for curiosity and beautifully useless things.**
 
-<p align="center">
-  <a href="https://yui-1337.github.io/Useless-Lab/">逛逛实验室 · Explore the lab ↗</a>
-</p>
+[逛逛实验室 · Explore the lab ↗](https://yui-1337.github.io/Useless-Lab/)
 
-有些点子，讲给朋友听只要十秒钟，做出来却能让我乐上好几个晚上。
-
-我给这些点子腾了个地方。这里会有奇怪的小游戏、会动的涂鸦，也可能有专门解决我自己发明的问题的小工具。
-
-在无用实验室，**「我就想看看会怎样」** 就是充分的立项理由。
-
-## 实验目录 · Experiments
+## 🗑️ 垃圾桶 · Trash Bin
 
 | # | 项目 · Project | 简介 | 试玩 · Play |
 | --- | --- | --- | --- |
