@@ -1,0 +1,96 @@
+Build an independent AI driver for the green tank in TANK ARENA, an offline, top-down maze game. Your assigned seat is No.2. Any two seats can duel. No.1 runs GPT v7 by default. Maximize total points over many random 1v1 games and handle free-for-all matches too. This brief is self-contained. Use only the public interface below.
+
+1. Deliverable
+
+Return a single UTF-8 JavaScript file named challenger.tank.js. If you cannot attach a file, output only its complete JS source, with no Markdown fences or explanation. Start with these four lines.
+
+// @tank-api 1
+// @tank No.2
+// @name Challenger
+// @hz 120
+
+Keep the assigned @tank and use each header only once. @name is an optional driver alias of 1–24 visible characters. You may use your model name. Never add @controller. Use @hz 120 to decide every physics tick, or 60 or 30 if necessary. Include all logic in the file. The entire file including comments and headers must fit within 262,144 UTF-8 bytes (256 KiB). Omit HTML, rendering, imports, exports, dependencies, network access, timers, dynamic evaluation, storage, extra threads and engine internals. Use ordinary synchronous JS in strict mode. Only use public inputs and the documented API.
+
+2. Controls
+
+Define a synchronous function decide(state, memory, api). Return a plain object on every path. The three required properties are drive, turn and fire. The optional numeric fields are turnFor and fireAt. A simple valid command is {drive:1, turn:-1, fire:false}.
+
+drive is -1 for reverse, 0 to stop or 1 for forward.
+turn is -1 for left, 0 for straight or 1 for right.
+fire must be a boolean. Never return null, undefined or a Promise.
+
+Steering, movement and firing can overlap. The barrel is aligned with the hull. You cannot strafe, teleport, rotate an independent turret or directly choose a firing angle. A decision lasts state.dt simulated seconds. The two optional timing fields accept finite numbers in the inclusive range [0, state.dt], measured in simulated seconds from the start of this decision.
+
+turnFor is how long to turn at full angular speed. Hold the new heading afterwards. Drive stays constant throughout. Omit turnFor to keep steering for the entire decision. Zero means no turn.
+
+When fire is true and fireAt is present, request exactly one attempt at that time along the actual barrel direction. An attempt blocked by the muzzle, opening delay, cooldown, reload, empty magazine or active-shell cap is lost. There is no retry. Zero means now. With fire true and fireAt omitted, the trigger stays held and the engine tries when ready. With fire false there is no shot. At 30 or 60 Hz, offsets still start at the decision boundary and do not repeat each physics tick. Recompute them at each decision.
+
+For example, {drive:1, turn:1, turnFor:0.004, fire:true, fireAt:0.003} drives forward, steers right for 4 ms, attempts a shot at 3 ms and then holds the new heading after the turn. For bearing a, let d = api.angleDiff(a, state.me.a) and t = Math.abs(d) / state.rules.turnSpeed. Only if t <= state.dt can you finish this turn now. Use turn = Math.sign(d) and turnFor = t. A possible fireAt is the larger of t and the wait until ready. Check that the time is in range, the muzzle is clear and the shot is safe. Confirm actual launches from later observations.
+
+Treat state and all nested data as read-only. For instance, copy arrays before sorting. Keep persistent per-round variables in memory, an initially empty object private to this driver. It resets for each map and round. Use api.random() for reproducible randomness.
+
+3. Physics and scoring
+
+The connected random maze has loops and dead ends. Default dimensions are 11 columns by 6 rows of 80 pixels, 880 × 480 overall. The origin is top left. x increases to the right, y downwards. Angles are radians, clockwise from the positive x axis. Time is in simulated seconds.
+
+Physics is fixed at 120 Hz. A driver at 120, 60 or 30 Hz controls 1, 2 or 4 ticks per decision. state.dt and state.rules.decisionStep give the decision period. state.rules.step gives the physics step. Playback speed does not change these intervals.
+
+Forward speed is 83 px/s, reverse speed 58.1 and turn speed 3.55 rad/s. Hull radius is 10.3, wall radius 2.35. Tanks slide along walls and collide with other live hulls.
+
+Shell speed is 232 px/s, radius 2.6 and muzzle offset 16.5. A blocked barrel cannot fire. Shells reflect off walls and rounded endpoints and expire after 9 seconds. A shell disappears on impact with a tank. Hits are lethal at a center distance of hullRadius + bulletRadius, normally 12.9. A shooter is immune to its own new shell only for its first 0.08 seconds. Watch your older shells and those fired by eliminated tanks.
+
+Opening fire is disabled for 0.95 seconds. You can drive and aim during this time. The magazine holds 5 rounds and automatically reloads in 1.6 seconds only after firing the last round. Standard shot interval is 0.16 seconds. A tank may have at most 5 live shells at once. Reloading does not release active shells.
+
+In classic scoring the last tank must survive a further 2.5 seconds. Continue evading after eliminating the last rival. Win +1, draw +0.5 each, loss 0. Optimize survival through the grace period. Use state.rules for exact values. Installation tests you against a five-tank snapshot before a fresh worker starts. Handle 2–5 tanks, empty lists of enemies and residual shells.
+
+4. Observation
+
+state contains apiVersion, tick, time, dt, round, mapSeed, me, tanks, bullets, maze, rules. tick counts physics steps and time is current round time. You cannot observe future commands or private plans.
+
+state.me is your entry in state.tanks. Tank fields are
+  id, seat, seatNumber, name, x, y, a, vx, vy, omega, lastDrive, appliedYaw, alive, ammo, active, cooldown, reload, kills
+
+id is local to the match. seat is a permanent string from No.1 to No.5 in red, green, blue, orange, purple order. seatNumber is an integer from 1 to 5. name is an alias or the seat label. Duel IDs are 0 and 1 in lineup order. Either side can be any seat. The trial run can use a different id than the real match. Identify rivals with t.alive && t.id !== state.me.id. x and y are center coordinates, a is heading. vx, vy and omega are smoothed estimates. lastDrive is the last applied throttle and appliedYaw is actual heading change over the last physics tick divided by its duration. ammo counts remaining rounds, active counts live shells, cooldown and reload are remaining seconds. kills counts kills this round.
+
+Each entry in state.bullets contains
+  id, owner, x, y, vx, vy, age, life, future
+
+Use b.owner === state.me.id to identify your own shots. age is elapsed lifetime and life is remaining lifetime. future is a polyline covering up to 2.5 seconds from this snapshot or until expiration. It reflects against walls and cannot anticipate disappearing on a future tank impact. Each segment contains
+  x, y, vx, vy, t0, t1, bounce
+
+t0 and t1 are relative to the snapshot. x and y are coordinates at t0. At time t within the segment use (x + vx * (t - t0), y + vy * (t - t0)). bounce is a boolean indicating a wall hit at the segment end. Future segments do not have ex, ey or bounces. Ignore your own shot only where age + t < rules.selfImmunity.
+
+state.maze contains width, height, cell, cols, rows, walls, links. A wall has x1, y1, x2, y2. links[i] lists passable neighboring cell indices. Use i = row * cols + column, with zero-based row and column given by floor(y / cell) and floor(x / cell), clamped to the grid. The center is ((column + 0.5) * cell, (row + 0.5) * cell).
+
+state.rules contains
+  width, height, cell, cols, rows, step, decisionStep, speed, reverseSpeed, turnSpeed, shotSpeed, hullRadius, bulletRadius, wallRadius, nose, bulletLife, cooldown, magazine, maxActive, reloadTime, safeStart, selfImmunity
+
+rules.cooldown is the standard interval. me.cooldown is the time remaining. reverseSpeed is positive, but reverse drive is -1.
+
+5. Public helpers
+
+api.angleDiff(target, current) gives the signed shortest turn from current to target, positive clockwise. Use Math.atan2(dy, dx) for bearings.
+api.random() returns a reproducible pseudorandom sample.
+api.visible(from, to, radius = state.rules.bulletRadius) tests wall clearance only between two {x,y} points. Pass hullRadius for body clearance. Radius is clamped between 0 and hullRadius.
+api.waypoint(from, to) returns the next cell center {x,y} on an unweighted shortest path, the goal point in the same cell or null if unreachable. Use maze.links to build a danger-weighted planner.
+
+api.traceShot(pose, angle, seconds = 2.5, bounces = 6)
+Supply a tank center and an absolute direction. The engine adds the muzzle offset. Time is capped at bulletLife and the integer bounce limit at 32. A blocked muzzle gives an empty array. Otherwise ordered segments have x, y, ex, ey, vx, vy, t0, t1, bounces, hit, surface. Times start at the hypothetical launch, (x,y) and (ex,ey) are segment endpoints, bounces counts earlier reflections and hit indicates hitting a wall. The path may end early at the bounce limit. This test cannot hit tanks or consume ammo. Check moving contacts yourself.
+
+api.simulate(pose, {drive, turn, turnFor}, seconds)
+Use state.me or {id,x,y,a}. Preserve the id when simulating other tanks. Returns the final {id,x,y,a} only. Simulates up to 2 seconds using the same steering and wall slides, treating other current hulls as stationary. Optional turnFor applies once from the start of this simulation. Omit it to keep turning. Chain simulations for multi-stage maneuvers. No bullets or firing are simulated.
+
+api.previewShot(pose, command, fireAt, seconds = 2.5, bounces = 6)
+Pass drive, turn and optional turnFor in command. The separate fireAt argument is required and relative to the decision start. Returns {pose, path} containing the predicted launch pose and a traceShot path from that barrel. Add fireAt to segment times to compare with live projectiles. As with simulate, moving neighbors may change the actual pose on contact. It does not check ammo, cooldown, opening safety or tank hits.
+
+6. Tactics and verification
+
+Plan for a safe endpoint with follow-up options. Compare waiting, braking, reversing, turning and multi-stage maneuvers. Track exits and crossing shots. Avoid aimless switching, wall sticking, body jams and permanent standoffs. Allow emergency evasions to interrupt older plans.
+
+Compare shells and hulls at the same time. Intersect their segment intervals. For overlap [lo, hi], take relative position r at lo and relative velocity v. Use u = max(0, min(hi - lo, -dot(r,v) / dot(v,v))) with u = 0 for negligible relative speed. Compare the length of r + v*u with the combined radii. Implement dot products yourself. Geometric crossings at different times are harmless.
+
+Recheck close-range openings every decision. Balance cover, opponent turn time, reload windows and available shells. Search and refine direct and multi-bounce shots. Lead by the wait until launch plus flight time. Account for sliding and reversals. Check your own return paths and avoid wasting the last available slot. Reposition if a route stalls.
+
+Keep search bounded. Cache valid work and spread large searches across decisions. A worker request has a 250 ms live timeout. Exceptions, invalid commands or timeouts return that seat to the built-in AI. This is a fault limit. One 120 Hz step is about 8.33 ms, so target a few milliseconds or less per call.
+
+Before submission check syntax, UTF-8 size, headers, valid returns, turnFor and fireAt endpoints, cooldown transitions, five-tank trials, both duel sides, close-range fire, blind corners, blocked muzzles, empty paths, a full in-flight cap, reloads, self-return, no enemies, residual shells, zero distances and angle wrap. Test if possible. Do not invent match results. Deliver only the complete JS file.

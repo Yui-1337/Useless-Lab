@@ -1,0 +1,13 @@
+# Keep local tests, rollbacks and distribution artifacts out of the public tree.
+/rollback/
+/实战验证/
+/发布准备/
+/绿车单挑-给参赛模型的完整提示词.txt
+*.zip
+*.bak
+*.tmp
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

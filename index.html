@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Useless Lab</title>
+<meta name="description" content="Tank Arena · 让你的 AI 挑战 GPT v7。Can your AI beat No.1?">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f4;color:#1b211e;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(1120px,91%)}
+header,nav,.actions{display:flex;align-items:center;gap:24px}
+header{justify-content:space-between;padding:26px 0;border-bottom:1px solid #cfd4ce}
+header strong{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-1px}
+a,button{color:inherit;font-weight:650;text-underline-offset:4px}
+button{border:1px solid #bdc5bd;background:transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;padding:3px 10px}
+nav{font-size:14px}
+nav a,.play{text-decoration:none}
+a:hover{text-decoration:underline}
+button:hover{background:white}
+article{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%;margin:clamp(56px,16vh,170px) 0}
+h1{margin:12px 0 20px;font-size:clamp(40px,5.3vw,72px);line-height:1.05;letter-spacing:-.065em}
+small{font:700 14px/1.5 ui-monospace,Consolas,monospace;color:#466043}
+p{font-size:18px;max-width:410px;color:#515c53;margin:0 0 32px}
+.play{display:inline-flex;align-items:center;gap:14px;background:#c6f879;border:1.5px solid;border-radius:10px;box-shadow:0 3px 0 #1b211e;padding:12px 22px;transition:transform .15s}
+.play:hover{transform:translateY(-2px);text-decoration:none}
+.cover{display:block;background:white;border:5px solid #292f2c;border-radius:5px;box-shadow:8px 8px 0 #dbe0d7}
+.cover svg{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #205dd2;outline-offset:5px}
+html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
+@media(max-width:800px){
+main{max-width:536px}header{padding:16px 0}nav{gap:14px}header strong{font-size:19px;gap:8px}
+article{grid-template-columns:100%;gap:36px;margin:34px 0 56px}.cover{grid-row:1}h1{font-size:clamp(42px,10vw,58px);margin:8px 0 14px}p{margin-bottom:24px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M9 2h10m-8 0v9L2 24q-1 4 4 4h16q5 0 4-4l-9-13V2" fill="white" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"/><path d="M10 16h8l6 9H4Z" fill="#b3ee59"/><circle cx="15" cy="21" r="1.8"/></svg>Useless Lab</strong>
+  <nav><button type="button" onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh-CN':'en'"><span lang="zh-CN">EN</span><span lang="en">中文</span></button><a href="https://github.com/Yui-1337/Useless-Lab">GitHub ↗</a></nav>
+</header>
+<article>
+  <section>
+    <small>01 / <span lang="zh-CN">AI 竞技场</span><span lang="en">AI ARENA</span></small>
+    <h1>Tank Arena</h1>
+    <p lang="zh-CN">你的 AI 能打赢 GPT v7 吗？让模型为绿车写一份驾驶策略，进迷宫挑战红色的 No.1。</p>
+    <p lang="en">Can your AI beat GPT v7? Give your model the green tank and challenge No.1 in a ricochet duel.</p>
+    <div class="actions">
+      <a class="play" href="Tank%20Arena/"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 0l12 7-12 7Z" fill="currentColor"/></svg><span lang="zh-CN">立即挑战</span><span lang="en">Play now</span></a>
+      <a href="https://github.com/Yui-1337/Useless-Lab/tree/main/Tank%20Arena#readme"><span lang="zh-CN">参赛说明</span><span lang="en">How to play</span> ↗</a>
+    </div>
+  </section>
+  <a class="cover" href="Tank%20Arena/" aria-label="Play Tank Arena">
+    <svg viewBox="0 0 560 352" aria-hidden="true">
+      <defs><g id="tank" fill="currentColor" stroke="#19211f" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="-18" y="-14" width="36" height="28" rx="3"/>
+        <rect x="-20" y="-18" width="40" height="8" rx="2"/><rect x="-20" y="10" width="40" height="8" rx="2"/>
+        <path d="M5-4h26v8H5Z"/><circle r="10"/><circle r="4" stroke="none" fill="white" opacity=".4"/>
+      </g></defs>
+      <path d="M70 0v70M210 0v70h70M140 70v19M70 140h38M0 280h70v-70M140 352V210h48M210 280h140M280 280v72M350 0v140h70M490 70h-70M490 140h70M350 210v70h70M350 210h70M490 280v72" stroke="#292f2c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M126 123L271.73 277L398.71 143L461 209" stroke="#aab1ac" stroke-width="2.5" stroke-dasharray="6 7" fill="none"/>
+      <use href="#tank" color="#ef5350" transform="translate(104 100) rotate(46.54)"/>
+      <use href="#tank" color="#2ec57c" transform="translate(484 233) rotate(226.54)"/>
+      <g fill="#181d1a"><circle cx="190" cy="190.75" r="5.5"/><circle cx="321" cy="225" r="5.5"/><circle cx="428" cy="174" r="5.5"/></g>
+    </svg>
+  </a>
+</article>
+</main>
+<script>if(!navigator.language.toLowerCase().startsWith('zh'))document.documentElement.lang='en';</script>
+</body>
+</html>
