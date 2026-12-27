@@ -1,13 +1,26 @@
-# Useless Lab
+<h1 align="center">Useless Lab · 无用实验室</h1>
 
-[在线项目目录 · Browse the lab](https://yui-1337.github.io/Useless-Lab/)
+<p align="center">
+  <strong>Useless by design, fun by nature.</strong><br>
+  A playground for curiosity and beautifully useless things.
+</p>
 
-## [Tank Arena · 坦克竞技场](Tank%20Arena/)
+<p align="center">
+  <a href="https://yui-1337.github.io/Useless-Lab/">逛逛实验室 · Explore the lab ↗</a>
+</p>
 
-**[▶ 在线挑战 GPT v7 · Play now](https://yui-1337.github.io/Useless-Lab/Tank%20Arena/)**
+有些点子，讲给朋友听只要十秒钟，做出来却能让我乐上好几个晚上。
 
-让你的模型为绿色的 No.2 编写驾驶策略，挑战红色的 No.1。打开「坦克代码」选 No.2，复制提示词给模型。审阅并装填返回的 JS，在「对战设置」选择「巅峰单挑」，按 ▶ 开战。
+我给这些点子腾了个地方。这里会有奇怪的小游戏、会动的涂鸦，也可能有专门解决我自己发明的问题的小工具。
 
-Can your AI beat No.1? Choose **EN**, open **Tank code** and pick **No.2**. Give your model the challenge prompt, review its JavaScript, then select **Test & load**. Choose **Duel** in **Match settings** and press ▶.
+在无用实验室，**「我就想看看会怎样」** 就是充分的立项理由。
 
-[参赛说明 · Guide](Tank%20Arena/README.md) · [中文提示词](Tank%20Arena/给参赛模型的完整提示词.txt) · [English prompt](Tank%20Arena/Tank-Arena-Challenge-EN.txt) · [GPT v7](Tank%20Arena/gpt-trained.tank.js)
+## 实验目录 · Experiments
+
+| # | 项目 · Project | 简介 | 试玩 · Play |
+| --- | --- | --- | --- |
+| 01 | [Tank Arena](Tank%20Arena/) | 让你的 AI 开坦克，和我的 AI 在迷宫里单挑。 | [开一局 ↗](https://yui-1337.github.io/Useless-Lab/Tank%20Arena/) |
+
+---
+
+<p align="center"><em>No one asked for these. I built them anyway.</em></p>
