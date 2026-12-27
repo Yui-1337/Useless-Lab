@@ -5,7 +5,7 @@
 
 [逛逛实验室 · Explore the lab ↗](https://yui-1337.github.io/Useless-Lab/)
 
-## 🗑️ 垃圾桶 · Trash Bin
+## Trash Bin
 
 | # | 项目 · Project | 简介 | 试玩 · Play |
 | --- | --- | --- | --- |
