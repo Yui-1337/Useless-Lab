@@ -312,7 +312,7 @@ function render(){
     const card = one('#card').content.firstElementChild.cloneNode(true);
     const get = selector => card.querySelector(selector);
     const title = get('h3 a'), cover = get('.cover'), info = get('.info'), play = get('.play');
-    title.textContent = item.title;
+    title.textContent = (!en && item.titleZh) || item.title;
     cover.href = title.href = play.href = './' + path + (location.protocol === 'file:' ? 'index.html' : '');
     get('.number').textContent = 'No.' + format(i+1);
     get('.tag').hidden = !item.category;
@@ -320,17 +320,21 @@ function render(){
     get('.desc').textContent = (en ? item.en : item.zh) || item.zh || item.en || '';
     info.href = 'https://github.com/Yui-1337/Useless-Lab/tree/main/' + encodeURIComponent(item.folder) + '#readme';
     get('.info span').textContent = en ? 'Guide' : '项目说明';
-    info.setAttribute('aria-label',item.title + (en ? ' guide' : ' 项目说明'));
+    info.setAttribute('aria-label',title.textContent + (en ? ' guide' : ' 项目说明'));
     const action = item.action?.[+en] || (en ? 'Try it' : '体验');
     get('.play span').textContent = action;
-    play.setAttribute('aria-label',action + ' · ' + item.title);
+    play.setAttribute('aria-label',action + ' · ' + title.textContent);
     const art = item.cover === 'tank' ? '#tank-art' : '#default-art';
     const draw = () => cover.replaceChildren(one(art).content.cloneNode(true));
     if (item.cover && item.cover !== 'tank') {
       const img = new Image();
       img.alt = '';
       img.onerror = draw;
-      img.src = item.cover;
+      if (item.coverBg) {
+        img.style.objectFit = 'contain';
+        cover.style.backgroundColor = item.coverBg;
+      }
+      img.src = item.still && matchMedia('(prefers-reduced-motion: reduce)').matches ? item.still : item.cover;
       cover.append(img);
     } else draw();
     cards.append(card);

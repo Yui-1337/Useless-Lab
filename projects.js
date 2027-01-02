@@ -11,5 +11,17 @@ const projects = [
     category: ["AI 游戏", "AI game"],
     action: ["开一局", "Play"],
     cover: "tank"
+  },
+  {
+    title: "Xiaowei 3D Pixel Clock",
+    titleZh: "小唯 3D 像素闹钟",
+    folder: "xiaowei-3d-pixel-clock",
+    zh: "会轻轻晃的猫耳桌面钟。拍一下脑袋，平时换色，响铃时叫停。",
+    en: "A cat-eared desktop clock. Pat its head to change colors or stop the alarm.",
+    category: ["Windows 桌面", "Windows"],
+    action: ["预览与下载", "Get the app"],
+    cover: "xiaowei-3d-pixel-clock/assets/demo_3d_sway.gif",
+    coverBg: "#eceef8",
+    still: "xiaowei-3d-pixel-clock/assets/preview_3d.png"
   }
 ];

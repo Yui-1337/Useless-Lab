@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>小唯像素闹钟</AssemblyName>
+    <RootNamespace>XiaoweiPixelClock</RootNamespace>
+    <ApplicationIcon>assets\icon.ico</ApplicationIcon>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\PixelAlarmClock.cs" />
+  </ItemGroup>
+
+</Project>
